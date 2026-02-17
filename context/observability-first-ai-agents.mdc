@@ -1,0 +1,78 @@
+---
+description: Observability-first rules for AI agent development (2026)
+alwaysApply: true
+---
+
+# Observability-First Rules for AI Agent Development (2026 Companion)
+
+This file (`observability_rules.md`) is a companion to the MCP-native AI Agent System Architecture. It enforces an "observability-first" mindset using first principles: Deconstruct agent failures (silent errors, cost overruns) to fundamentals (lack of visibility into reasoning, actions, costs), then rebuild incrementally with monitoring as the core. Observability precedes functionality—log/trace/measure before implementing. This prevents tech debt by validating each layer early.
+
+Fundamentals (deconstructed truths):
+- Agents fail silently from unlogged errors/exceptions.
+- Costs explode from unmonitored token usage/loops.
+- Assumptions like "it works locally" hide prod issues; measure everything.
+- Incremental: Implement observability per phase (tools first, then loops, then infra); test visibility before adding complexity.
+- Anti-regression: CI checks for logging coverage; no untraced code.
+
+Rebuilt rules: Start with traced tools; add agents only after metrics confirm reliability/low cost. Use OpenTelemetry for tracing, structlog for logging, Redis/Prometheus for metrics. No feature without a metric/log/trace.
+
+## 1. Observability Consistency Rules
+- Truth: Visibility is non-negotiable; enforce via code standards.
+- Logging: Structlog for all events; log levels (info for steps, error for failures); include agent_id, step, action, tokens, duration_ms.
+- Tracing: OpenTelemetry spans for every function/call (e.g., "agent_run", "mcp_invoke"); attributes (task_id, model, tool_name).
+- Metrics: Key counters (success_rate, error_rate, tokens_per_task, cost_per_task); export to Prometheus/Redis.
+
+## 2. Modularization with Observability
+- Truth: Modules allow isolated tracing; build observable units.
+- One module per responsibility: Trace entry/exit (e.g., tools.py spans "tool_exec").
+- Dir: Add observability/ (logs.py, traces.py, metrics.py); integrate first.
+- Decomposition: LangGraph nodes wrapped in spans; MCP calls traced.
+- Incremental: Implement tool + trace/log; verify in isolation before integration.
+
+## 3. File Length Rules (Visibility-Focused)
+- Files ≤300 lines; long files obscure logs.
+- Functions ≤30 lines; each with entry/exit logs.
+- Incremental: Add observability code; refactor if logs exceed 20% of file.
+
+## 4. Repo Size Rules (Manageable Monitoring)
+- ≤30MB; large repos slow metric collection.
+- ≤150 source files; group observability files.
+- Prune: CI scripts audit unlogged code.
+
+## 5. Anti-Failure Rules with Observability
+- Truth: Failures visible via traces; prevent silent ones.
+- Incremental: Tool tests include failure traces; loop adds rot metrics.
+- Limits: Trace step counts; alert >10 steps.
+- Retries/Circuit: Log each attempt/state change.
+- Fallbacks: Metric fallback usage; trace provider switches.
+- Validation: Log inputs/outputs; trace validations.
+- Recovery: DLQ logs failures; degradation metrics.
+- Observability: 100% span coverage; error_rate <2%; hallucination_rate via LLM-judge metric.
+
+Anti-regression: CI simulates failures; checks trace completeness. Rollbacks via tagged observable states.
+
+## 6. Cost Optimization with Metrics
+- Truth: Costs from invisibility; track tokens real-time.
+- Routing: Metric route accuracy; cost_impact per type.
+- Caching: Hit_rate >50%; log misses.
+- Prompts: Token counters pre/post-optimization.
+- Batching: Latency metrics; cost savings tracked.
+- Budget: Real-time cost_per_task; alerts >threshold.
+
+## 7. Context Management with Monitoring
+- Target 8k tokens; metric context_size per step.
+- Patterns: Log summarizations; trace retrievals.
+- Detection: Drift metric >0.2 alerts rot.
+- Memory: Trace Redis accesses; metric hit rates.
+
+## 8. Deployment & ETL with Observability
+- Railway: Healthchecks include trace exporter status.
+- ETL: Trace pipeline steps; metric data_quality_issues.
+- Incremental: Deploy observable tools first; scale after metrics stable.
+
+## Enforcement Checklist
+- Incremental flow: Tool schema/impl/trace/test → Loop/metric/test → Memory/rot-detect/test → Infra/alert/test.
+- CI: Log/trace coverage >95%; metric dashboards required.
+- Anti-debt: Audit untraced code monthly; refactor on >10% error_rate.
+- Anti-regression: E2e traces; chaos tests with metrics; semantic diffs.
+- Prompts: "Observability first; trace everything; no unmeasured code."

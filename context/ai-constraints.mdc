@@ -1,0 +1,84 @@
+---
+description: Token-optimal constraints for AI agent repos
+alwaysApply: true
+---
+
+# Token-Optimal Constraints for AI Agent Repos
+
+This file (`constraints.md`) defines enforceable rules for AI agent development. Core goal: Build reliable, scalable agents incrementally without regression or tech debt. Use across editors (Cursor: `.cursorrules`; Claude: pin doc; Replit: repo root) via prompts: "Follow constraints.md strictly."
+
+Fundamentals (deconstructed truths):
+- Agents fail from complexity, not simplicity: Prioritize working tools before infra.
+- Tech debt grows from untested additions: Mandate isolation tests.
+- Regression breaks trust: Enforce CI validation.
+- Tokens/costs explode from bloat: Cap everything.
+- Assumptions like "Redis is best" are habits; validate per need (e.g., local dev vs. prod).
+
+Rebuilt rules: Start with single-tool agents; add layers only after verification. No rule without justification (e.g., caps based on readability/cost data).
+
+## 1. Code Consistency Rules
+- Truth: Inconsistent code hides bugs. Enforce via tools, not manual.
+- Black/Ruff/Mypy in CI: Auto-format/lint/type-check on every commit.
+- Pydantic schemas for all I/O: Validate structures early (e.g., AgentAction with literals/enums).
+- Naming/imports: snake_case/CamelCase; grouped, no wildcards; relative only.
+- Error handling: Specific exceptions; structlog logs; asserts for invariants.
+- Docs: Required for entities; reasoning fields in schemas.
+
+## 2. Modularization Rules
+- Truth: Monoliths regress easily; modules test independently.
+- One responsibility per file/module: Tools first, then agents, then orchestration.
+- Dir structure: src/core, src/tools, src/agents, tests/; __init__.py required.
+- Imports: Explicit; no cycles; reference patterns over copy-paste.
+- Decomposition: LangGraph graphs; start single-agent, add workers post-tool verification.
+- Schemas precede code: Define before implement; incremental: Tool schema → Tool impl → Test → Integrate.
+
+## 3. File Length Rules
+- Truth: Long files hide debt; caps force refactoring.
+- Files ≤400 lines (readability threshold from studies); refactor via CI checks.
+- Functions ≤40 lines; classes ≤150; linter-enforced.
+- Incremental: Prototype small (e.g., 1 tool/file); scale after tests.
+
+## 4. Repo Size Rules
+- Truth: Large repos slow dev; cap to maintain velocity.
+- ≤50MB; LFS for assets; CI prune unused.
+- ≤200 source files; monorepo with submodules.
+- Monitor: Scripts in CI; block merges if exceeded.
+
+## 5. Anti-Failure Rules
+- Truth: Failures cascade; prevent via isolation and recovery.
+- Incremental dev: Build/test tools standalone (happy/error paths) before loops/infra.
+- Limits: ≤15 steps; timeouts (step 20s, total 180s).
+- Retries: Backoff (base 0.5s, max 30s, 2 retries); circuit breaker (threshold 3).
+- Fallbacks: Cheap models first; idempotency in memory (TTL 3600s).
+- Validation: Input sanitization; Pydantic everywhere; quality checks.
+- Recovery: DLQ; degradation modes.
+- Observability: Trace steps; metrics (error rate <5%).
+
+Anti-regression: Unit/integration tests (90% coverage); CI runs on PRs; no-merge on failures. Rollback tactics: Git tags per working state.
+
+## 6. Cost Optimization Rules
+- Truth: Costs from redundancy; optimize via routing/caching.
+- Routing: Classify with mini-model; cheap for simple (Haiku $0.15/M).
+- Caching: Exact then semantic (>0.9 score); targets 50% hits.
+- Prompts: Concise; cap outputs; batch (max 10).
+- Budget: Estimate pre-run; caps per task; alerts.
+
+## 7. Context Management Rules
+- Truth: Bloat causes rot; offload externally.
+- Target 16k tokens; vector DB retrieve (top_k=3, score>0.85).
+- Patterns: Summarize >3k; compression; folding.
+- Detection: Drift monitor (>0.25 triggers resummarize).
+- Memory: Local dict for dev; Redis for prod post-verification.
+
+## 8. Deployment & ETL Rules
+- Truth: Infra last; deploy only after local verification.
+- Railway: Per-agent services; shared memory post-tests.
+- ETL: Schemas first; chunk 400/overlap 40; batch embed 16; checks (no zeros).
+- Incremental sync: Only after core pipeline tested.
+
+## Enforcement Checklist
+- Incremental flow: Tool schema/impl/test → Agent loop/test → Memory/test → Infra/test.
+- CI: Tests, lints, size checks; coverage >90%.
+- Anti-debt: Quarterly audits; refactor on >20% debt metrics.
+- Anti-regression: Semantic diffs; e2e tests; canary deploys.
+- Prompts: "No regressions; incremental only; challenge assumptions."

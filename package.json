@@ -1,0 +1,23 @@
+{
+  "name": "linkedin-personal-assistant",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AI-powered content campaign generator for LinkedIn and cross-channel publishing",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "generate": "tsx src/index.ts generate",
+    "schedule": "tsx src/index.ts schedule",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.74.0",
+    "dotenv": "^16.4.7",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

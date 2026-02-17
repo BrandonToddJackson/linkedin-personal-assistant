@@ -1,0 +1,158 @@
+{
+  "date": "YYYY-MM-DD (today's date)",
+  "anchor": "Title of the single highest-signal finding",
+  "anchorReason": "1-2 sentences: why this is the #1 signal this week. Reference the signal score.",
+  "sources": [
+    {
+      "title": "Source title",
+      "url": "https://primary-source-url",
+      "publishDate": "YYYY-MM-DD",
+      "isPrimary": true
+    },
+    {
+      "title": "Secondary source if needed",
+      "url": "https://secondary-source-url",
+      "publishDate": "YYYY-MM-DD",
+      "isPrimary": false
+    }
+  ],
+  "signalScore": {
+    "architecturalNovelty": 4,
+    "operationalLeverage": 3,
+    "securityRelevance": 5,
+    "buildabilityForSmallTeams": 4,
+    "sourceQuality": 4,
+    "total": 20,
+    "justifications": {
+      "architecturalNovelty": "1-line justification referencing specific technical detail",
+      "operationalLeverage": "1-line justification with concrete labor/risk reduction claim",
+      "securityRelevance": "1-line justification citing specific threat or mitigation",
+      "buildabilityForSmallTeams": "1-line justification — can a solo builder ship this in 48h?",
+      "sourceQuality": "1-line justification — primary docs/advisories/repos vs commentary"
+    }
+  },
+  "thesis": {
+    "realChange": "The real change is ______. (precise, non-marketing)",
+    "misunderstanding": "Most people will misunderstand it as ______.",
+    "correctArchitecturalResponse": "In practice, it means your agent architecture should ______."
+  },
+  "teardown": {
+    "whatChanged": "2-4 paragraphs. Precise, non-marketing description of what changed. Reference specific versions, APIs, or capabilities.",
+    "referenceArchitecture": "2-4 paragraphs. Components + data flow. Name specific tools, protocols, patterns.",
+    "keyDesignDecisions": "2-3 paragraphs. Why this approach? What does it optimize for? What constraints drove the design?",
+    "tradeoffs": "2-3 paragraphs. What you gain vs what you lose. Be specific — latency vs accuracy, cost vs reliability, etc.",
+    "failureModes": "2-3 paragraphs. What breaks first? How will you notice? What's the blast radius?",
+    "securityAndSafety": "2-4 paragraphs. Threat model, attack surfaces, mitigations, guardrails. Reference CVEs or advisories if applicable.",
+    "buildBuyGuidance": "2-3 paragraphs. What to adopt now vs wait. What's mature vs experimental? Specific tool recommendations.",
+    "smallTeamImplications": "2-3 paragraphs. Translation for Kajabi/Skool/ClickFunnels founders + AI app builder users (Lovable, Bolt.new). Concrete business situations.",
+    "measurableOutcomes": "2-3 paragraphs. Time saved, risk reduced, conversion lift, support tickets reduced. Use specific numbers or ranges where possible."
+  },
+  "whatItMeansForMe": {
+    "oneLineSummary": "Here's what happened: ______. (plain language, one sentence)",
+    "whyItMatters": [
+      "This matters because… (business impact #1, plain language)",
+      "This matters because… (business impact #2, plain language)",
+      "This matters because… (business impact #3, plain language)"
+    ],
+    "whatYouShouldDo": [
+      "Do this next… (specific action #1)",
+      "Do this next… (specific action #2)",
+      "Do this next… (specific action #3)"
+    ],
+    "watchOuts": [
+      "Avoid this… (specific risk or mistake #1)",
+      "Avoid this… (specific risk or mistake #2)"
+    ],
+    "whoThisIsFor": "This helps if you… (specific founder situation)",
+    "whoThisIsNotFor": "Ignore this if you… (specific situation where this doesn't apply)",
+    "thirtySecondExplanation": "Tight paragraph, plain language, 4-6 sentences. Explain the finding, why it matters, and what to do — as if talking to a smart friend who doesn't have your technical background."
+  },
+  "days": [
+    {
+      "dayNumber": 1,
+      "angle": "Why it matters — business translation + contrarian hook",
+      "teachingPoint": "One specific teaching point for this day",
+      "proofPoint": "One source-backed detail that proves the teaching point",
+      "action": "One specific action the audience should take today",
+      "cta": "Day 1 CTA = DM offer (e.g. 'DM me your stack and I'll tell you what to check first'). No webinar mentions.",
+      "whatItMeansForYou": "4-6 lines of plain language. What changed? Why should you care? What should you do next? Use 'you' language and immediate business situations.",
+      "linkedin": {
+        "hook": "Scroll-stopping opening that speaks to a founder/vibe-coder pain point. Must make the reader think 'that's me' — lead with business impact, not technical announcements.",
+        "body": "150-220 words. Use → bullets for scanning. Use ALL CAPS for 1-2 key phrases. Lead with BUSINESS OUTCOMES (revenue, leads, uptime, trust) not technical features. Include a bridge connecting the finding to founder daily reality. Frame Brandon as the builder who fixes this. Do NOT include hashtags in the body.",
+        "mermaidDiagram": "Day 1 MUST use Single Decision Flow style (graph TD). A linear flow that hits ONE decision diamond, then splits to two outcomes. At most 1-2 nodes colored: red (#FF6B6B) for risk, green (#51CF66) for success. All other nodes: no fill.\n\ngraph TD\n    A[Starting Point] --> B[Process Step]\n    B --> C{Key Decision}\n    C -->|Without| D[Risk Outcome]\n    C -->|With| E[Safe Outcome]\n    style D fill:#FF6B6B\n    style E fill:#51CF66\n\nMax 6-8 nodes. Do NOT include frontmatter titles.",
+        "diagramStyle": "Single Decision Flow",
+        "hashtags": ["#AIAgents", "#LeadGeneration", "#MarketingAutomation", "#AIForBusiness", "#SaaSSecurity", "#AIStrategy", "#EntrepreneurLife", "#BusinessAutomation", "#TechLeadership", "#StartupSecurity"],
+        "engagementQuestion": "Question that invites the reader to share THEIR situation — not yes/no, not rhetorical. E.g. 'What's the one automation in your business you're most nervous about breaking?'"
+      }
+    },
+    {
+      "dayNumber": 2,
+      "angle": "The architecture — system diagram in words + components",
+      "teachingPoint": "...",
+      "proofPoint": "...",
+      "action": "...",
+      "cta": "Day 2 CTA = free resource/checklist (e.g. 'I put together a 5-point checklist — comment AUDIT and I'll send it'). No webinar mentions.",
+      "whatItMeansForYou": "4-6 lines plain language...",
+      "linkedin": {
+        "hook": "...",
+        "body": "150-220 words...",
+        "mermaidDiagram": "Day 2 MUST use Vertical Layer Stack style (graph TD). A straight linear pipeline — no branching. Each node is a layer/stage. At most 1-2 nodes colored: green (#51CF66) for key outcome. All other nodes: no fill.\n\ngraph TD\n    L5[Top Layer] --> L4[Layer 4]\n    L4 --> L3[Layer 3]\n    L3 --> L2[Layer 2]\n    L2 --> L1[Base Layer]\n    L1 --> OUTPUT[Result]\n    style OUTPUT fill:#51CF66\n\nMax 5-7 layers. Linear stack only — no branching.",
+        "diagramStyle": "Vertical Layer Stack",
+        "hashtags": ["...8-12 relevant hashtags with # prefix"],
+        "engagementQuestion": "..."
+      }
+    },
+    {
+      "dayNumber": 3,
+      "angle": "The tradeoffs + failure modes — what can go wrong + mitigations",
+      "teachingPoint": "...",
+      "proofPoint": "...",
+      "action": "...",
+      "cta": "Day 3 CTA = personal audit offer (e.g. 'Reply with your app URL and I'll spot-check the top 3 risks for free'). No webinar mentions.",
+      "whatItMeansForYou": "4-6 lines plain language...",
+      "linkedin": {
+        "hook": "...",
+        "body": "150-220 words...",
+        "mermaidDiagram": "Day 3 MUST use Guarded Pipeline style (graph TD). A vertical flow where a subgraph groups 3-4 guard/defense nodes, then the flow continues below. At most 1-2 nodes colored: red (#FF6B6B) for risk, green (#51CF66) for defense. All other nodes: no fill.\n\ngraph TD\n    A[Inbound Request] --> B[Initial Check]\n    subgraph GUARDS[\"Defense Layer\"]\n        G1[Guard 1]\n        G2[Guard 2]\n        G3[Guard 3]\n    end\n    B --> G1 --> G2 --> G3\n    G3 --> C[Safe Output]\n    B -.->|Bypass| D[Exposed]\n    style C fill:#51CF66\n    style D fill:#FF6B6B\n\nMax 7-9 nodes. Subgraph backgrounds: fill:none or #f9f9f9.",
+        "diagramStyle": "Guarded Pipeline",
+        "hashtags": ["...8-12 relevant hashtags with # prefix"],
+        "engagementQuestion": "..."
+      }
+    },
+    {
+      "dayNumber": 4,
+      "angle": "The security/safety lens — threat model + controls for founders",
+      "teachingPoint": "...",
+      "proofPoint": "...",
+      "action": "...",
+      "cta": "Day 4 CTA = case study tease (e.g. 'I built this exact fix for a client last month — DM me if you want the breakdown'). No webinar mentions.",
+      "whatItMeansForYou": "4-6 lines plain language...",
+      "linkedin": {
+        "hook": "...",
+        "body": "150-220 words...",
+        "mermaidDiagram": "Day 4 MUST use Multi-Stage Pipeline with Decision style (graph TD). A vertical flow with 2-3 processing stages, then a decision diamond near the bottom that splits to outcomes. At most 1-2 nodes colored: green (#51CF66) for safe outcome, red (#FF6B6B) for failure path. All other nodes: no fill.\n\ngraph TD\n    A[Input] --> B[Stage 1]\n    B --> C[Stage 2]\n    C --> D{Decision}\n    D -->|Pass| E[Safe Outcome]\n    D -->|Fail| F[Risk]\n    style E fill:#51CF66\n    style F fill:#FF6B6B\n\nMax 7-9 nodes. At least one decision diamond ({}).",
+        "diagramStyle": "Multi-Stage Pipeline with Decision",
+        "hashtags": ["...8-12 relevant hashtags with # prefix"],
+        "engagementQuestion": "..."
+      }
+    },
+    {
+      "dayNumber": 5,
+      "angle": "The build plan — 48-hour MVP + success metrics",
+      "teachingPoint": "...",
+      "proofPoint": "...",
+      "action": "...",
+      "cta": "Day 5 CTA = discovery call invite (e.g. 'If you want this built for your business, grab 15 minutes on my calendar — link in comments'). No webinar mentions.",
+      "whatItMeansForYou": "4-6 lines plain language...",
+      "linkedin": {
+        "hook": "...",
+        "body": "150-220 words...",
+        "mermaidDiagram": "Day 5 MUST use Build Sequence with Checkpoints style (graph TD). A vertical flow of build steps where 1-2 steps have a decision diamond (go/no-go checkpoint). At most 1-2 nodes colored: green (#51CF66) for success, red (#FF6B6B) for failure. All other nodes: no fill.\n\ngraph TD\n    A[Step 1: Setup] --> B[Step 2: Build]\n    B --> C{Checkpoint}\n    C -->|Pass| D[Step 3: Deploy]\n    C -->|Fail| E[Fix and Retry]\n    D --> F[Step 4: Validate]\n    F --> G[Done]\n    style G fill:#51CF66\n    style E fill:#FF6B6B\n\nMax 8-10 nodes. No emoji in node labels.",
+        "diagramStyle": "Build Sequence with Checkpoints",
+        "hashtags": ["...8-12 relevant hashtags with # prefix"],
+        "engagementQuestion": "..."
+      }
+    }
+  ],
+  "weekendBuildSOP": null
+}

@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Personal files (do not commit to public repo)
+context/Resume_*.pdf
+
+# Build artifacts
+node_modules/
+dist/
+
+# Generated output
+campaign.json
+output/
